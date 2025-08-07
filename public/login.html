@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar Sesión</title>
+  <style>
+   @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  height: 100vh;
+  background: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#formLogin {
+  background: #f5f7fa;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+  width: 100%;
+  max-width: 450px;
+  text-align: center;
+  border: 1px solid #dce3ec;
+  transition: all 0.3s ease;
+}
+
+#formLogin:hover {
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  transform: translateY(-3px);
+}
+
+#formLogin h2 {
+  margin-bottom: 30px;
+  font-size: 28px;
+  color: #1f2b37;
+  font-weight: 600;
+  position: relative;
+}
+
+#formLogin h2::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50px;
+  height: 3px;
+  background: #4a6cff;
+  border-radius: 3px;
+}
+
+#formLogin input {
+  width: 100%;
+  padding: 15px 20px;
+  margin-bottom: 20px;
+  border: 1px solid #c3cbd9;
+  border-radius: 8px;
+  font-size: 16px;
+  background-color: #ffffff;
+  color: #1f2b37;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#formLogin input::placeholder {
+  color: #94a3b8;
+}
+
+#formLogin input:focus {
+  border-color: #4a6cff;
+  box-shadow: 0 0 0 3px rgba(74, 108, 255, 0.2);
+}
+
+#formLogin button {
+  width: 100%;
+  padding: 15px;
+  background: #4a6cff;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+#formLogin button:hover {
+  background: #3a5de0;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(74, 108, 255, 0.2);
+}
+
+#formLogin button:active {
+  transform: translateY(0);
+}
+
+.modal-mensaje {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+  border: 1px solid #dce3ec;
+  color: #1f2b37;
+  text-align: center;
+  max-width: 80%;
+  display: none;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translate(-50%, -40%); }
+  to { opacity: 1; transform: translate(-50%, -50%); }
+}
+
+.modal-mensaje.mostrar {
+  display: block;
+}
+
+.modal-mensaje p {
+  margin-bottom: 15px;
+  color: #4a5568;
+}
+
+.modal-mensaje button {
+  margin-top: 10px;
+  padding: 10px 20px;
+  background: #4a6cff;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.modal-mensaje button:hover {
+  background: #3a5de0;
+}
+
+@media (max-width: 768px) {
+  #formLogin {
+    padding: 30px 20px;
+    margin: 0 15px;
+  }
+
+  .modal-mensaje {
+    width: 90%;
+    padding: 20px;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <div class="particles" id="particles"></div>
+  <div class="light-effect" style="top: 20%; left: 10%;"></div>
+  <div class="light-effect" style="bottom: 15%; right: 10%; animation-delay: 2s;"></div>
+  
+  <form id="formLogin">
+    <h2>Iniciar Sesión</h2>
+    <input type="email" id="email" placeholder="Correo electrónico" required>
+    <input type="password" id="clave" placeholder="Contraseña" required>
+    <button type="submit">Iniciar sesión</button>
+  </form>
+
+  <div id="mensaje" class="modal-mensaje">
+    <p id="mensaje-texto"></p>
+    <button onclick="cerrarModal()">Aceptar</button>
+  </div>
+
+  <script>
+    // Crear partículas de fondo
+    function createParticles() {
+      const particlesContainer = document.getElementById('particles');
+      const particleCount = 20;
+      
+      for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.classList.add('particle');
+        
+        const size = Math.random() * 5 + 2;
+        particle.style.width = `${size}px`;
+        particle.style.height = `${size}px`;
+        
+        particle.style.left = `${Math.random() * 100}%`;
+        particle.style.top = `${Math.random() * 100}%`;
+        
+        particle.style.opacity = Math.random() * 0.5 + 0.1;
+        
+        const duration = Math.random() * 10 + 10;
+        particle.style.animationDuration = `${duration}s`;
+        particle.style.animationDelay = `${Math.random() * 5}s`;
+        
+        particlesContainer.appendChild(particle);
+      }
+    }
+
+    // Mostrar mensaje en modal
+    function mostrarMensaje(texto) {
+      const modal = document.getElementById('mensaje');
+      const textoModal = document.getElementById('mensaje-texto');
+      textoModal.innerText = texto;
+      modal.classList.add('mostrar');
+    }
+
+    // Cerrar modal
+    function cerrarModal() {
+      document.getElementById('mensaje').classList.remove('mostrar');
+    }
+
+    document.getElementById('formLogin').addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      const datos = {
+        email: document.getElementById('email').value,
+        clave: document.getElementById('clave').value
+      };
+
+      try {
+        const respuesta = await fetch('/api/usuarios/login', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(datos)
+        });
+
+        const resultado = await respuesta.json();
+
+        if (!respuesta.ok) {
+          mostrarMensaje(resultado.error || 'Credenciales inválidas');
+          return;
+        }
+
+        // Guardar el token en localStorage
+        localStorage.setItem('token', resultado.token);
+        mostrarMensaje('¡Inicio de sesión exitoso!');
+
+        // Redireccionar después de 1.5 segundos
+        setTimeout(() => {
+          const token = localStorage.getItem('token');
+          location.href = `/camiseta?token=${encodeURIComponent(token)}`;
+        }, 1500);
+      } catch (error) {
+        console.error('Error al iniciar sesión:', error);
+        mostrarMensaje('Ocurrió un error en el servidor.');
+      }
+    });
+    
+    document.addEventListener('DOMContentLoaded', createParticles);
+  </script>
+</body>
+</html>
